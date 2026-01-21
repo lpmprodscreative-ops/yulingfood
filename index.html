@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yu Ling Food - Sushi para llevar | Río Bueno</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Colores Principales */
+        :root {
+            --rojo-principal: #C41E3A;
+            --negro: #111111;
+            --gris-oscuro: #181818;
+            --dorado: #F4B400;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --gris-medio: #E0E0E0;
+            --overlay-pattern: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--negro) 0%, var(--gris-oscuro) 100%);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Pattern Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, var(--overlay-pattern) 35px, var(--overlay-pattern) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, var(--overlay-pattern) 35px, var(--overlay-pattern) 70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header Sticky */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(17, 17, 17, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--rojo-principal);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--blanco);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--dorado);
+            text-transform: uppercase;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gris-claro);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--gris-claro);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--dorado);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rojo-principal);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsivo Header */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.15) 0%, rgba(244, 180, 0, 0.05) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--dorado);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--gris-claro);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .destacado {
+            background: var(--rojo-principal);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 500px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--dorado);
+            color: var(--negro);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 6px 20px rgba(244, 180, 0, 0.3);
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(196, 30, 58, 0.5);
+        }
+
+        /* Títulos de Sección */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .seccion-subtitulo {
+            text-align: center;
+            color: var(--gris-claro);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Grid de Productos */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .producto-card {
+            background: rgba(30, 30, 30, 0.8);
+            border: 2px solid rgba(244, 180, 0, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .producto-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(244, 180, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .producto-card:hover::before {
+            left: 100%;
+        }
+
+        .producto-card:hover {
+            border-color: var(--dorado);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(196, 30, 58, 0.3);
+            background: rgba(30, 30, 30, 0.95);
+        }
+
+        .producto-nombre {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dorado);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .producto-descripcion {
+            font-size: 0.95rem;
+            color: var(--gris-claro);
+            margin-bottom: 1rem;
+            min-height: 2.5rem;
+            line-height: 1.4;
+        }
+
+        .producto-cantidad {
+            font-size: 0.85rem;
+            color: var(--dorado);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .producto-precio {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--rojo-principal);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .producto-precio-unit {
+            font-size: 0.8rem;
+            color: var(--gris-claro);
+            display: block;
+            margin-top: -0.5rem;
+        }
+
+        /* Badge Promo */
+        .badge {
+            display: inline-block;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(196, 30, 58, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(196, 30, 58, 0); }
+        }
+
+        /* Categoría Tags */
+        .categoria-tag {
+            display: inline-block;
+            background: rgba(244, 180, 0, 0.15);
+            color: var(--dorado);
+            padding: 0.3rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-top: 0.5rem;
+        }
+
+        /* Grid Promos */
+        .promos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .promo-card {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.2) 0%, rgba(244, 180, 0, 0.05) 100%);
+            border: 2px solid var(--rojo-principal);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .promo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dorado), var(--rojo-principal), var(--dorado));
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .promo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.4);
+        }
+
+        .promo-nombre {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dorado);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .promo-dia {
+            display: inline-block;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .promo-descripcion {
+            font-size: 0.95rem;
+            color: var(--gris-claro);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .promo-detalles {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--gris-claro);
+            border-left: 3px solid var(--dorado);
+        }
+
+        .promo-detalles li {
+            list-style: none;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .promo-detalles li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--dorado);
+            font-weight: 700;
+        }
+
+        .promo-precio {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dorado);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .promo-personas {
+            font-size: 0.8rem;
+            color: var(--gris-claro);
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Info Boxes */
+        .info-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-box {
+            background: rgba(30, 30, 30, 0.8);
+            border-left: 5px solid var(--rojo-principal);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.2);
+        }
+
+        .info-box-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box h3 {
+            font-size: 1.3rem;
+            color: var(--dorado);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-box p {
+            color: var(--gris-claro);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Contacto */
+        .contacto-section {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.15) 0%, rgba(244, 180, 0, 0.05) 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            border: 2px solid rgba(244, 180, 0, 0.2);
+        }
+
+        .contacto-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contacto-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(244, 180, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contacto-item:hover {
+            border-color: var(--dorado);
+            transform: translateY(-3px);
+        }
+
+        .contacto-label {
+            font-size: 0.85rem;
+            color: var(--gris-claro);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .contacto-valor {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dorado);
+        }
+
+        .contacto-valor a {
+            color: var(--dorado);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contacto-valor a:hover {
+            color: var(--rojo-principal);
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--rojo-principal);
+            color: var(--blanco);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--rojo-principal);
+        }
+
+        .social-btn:hover {
+            background: transparent;
+            border-color: var(--dorado);
+            color: var(--dorado);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--negro);
+            border-top: 2px solid var(--rojo-principal);
+            padding: 2rem;
+            text-align: center;
+            color: var(--gris-claro);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-highlight {
+            color: var(--dorado);
+            font-weight: 700;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.8rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 2.5rem 0;
+            }
+        }
+
+        /* Scroll Suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selección de Texto */
+        ::selection {
+            background: var(--rojo-principal);
+            color: var(--blanco);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#inicio" class="logo">
+                <span class="logo-icon">⛩️</span>
+                <div class="logo-text">
+                    <h1>Yu Ling Food</h1>
+                    <p>Sushi para llevar · Río Bueno</p>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#carta">Carta</a></li>
+                    <li><a href="#promociones">Promociones</a></li>
+                    <li><a href="#acompañamientos">Acompañamientos</a></li>
+                    <li><a href="#info">Info & Delivery</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <h1>Sushi Fresco y Crujiente en Río Bueno</h1>
+                <p>Disfruta de la mejor experiencia en sushi para llevar y delivery. Preparado con ingredientes frescos y amor por la cocina japonesa.</p>
+                <div class="destacado">
+                    📍 Encarga tu pedido con anticipación para mayor comodidad y asegurar tu horario
+                </div>
+                <a href="https://wa.me/56972244005?text=¡Hola%20Yu%20Ling%20Food!%20Me%20gustaría%20realizar%20un%20pedido" class="btn" target="_blank">🤝 Pedir por WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- Sección Carta -->
+        <section id="carta">
+            <h2>Nuestra Carta</h2>
+            <p class="seccion-subtitulo">Elige entre nuestras deliciosas opciones de sushi</p>
+
+            <!-- Sushi Clásicos -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Sushi Clásicos</h3>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pollo o Kanikama</div>
+                    <div class="producto-descripcion">Clásico y delicioso, perfecto para los amantes del sushi.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$6.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pollo o Kanikama</div>
+                    <div class="producto-descripcion">Clásico y delicioso, perfecto para los amantes del sushi.</div>
+                    <div class="producto-cantidad">20 bocados</div>
+                    <div class="producto-precio">$9.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pollo o Kanikama</div>
+                    <div class="producto-descripcion">Clásico y delicioso, perfecto para los amantes del sushi.</div>
+                    <div class="producto-cantidad">30 bocados</div>
+                    <div class="producto-precio">$13.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pollo o Kanikama</div>
+                    <div class="producto-descripcion">Clásico y delicioso, perfecto para los amantes del sushi.</div>
+                    <div class="producto-cantidad">50 bocados</div>
+                    <div class="producto-precio">$20.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pollo o Kanikama</div>
+                    <div class="producto-descripcion">Clásico y delicioso, perfecto para los amantes del sushi.</div>
+                    <div class="producto-cantidad">100 bocados</div>
+                    <div class="producto-precio">$28.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+            </div>
+
+            <!-- Sushi de Camarón y Salmón -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Camarón y Salmón</h3>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Camarón o Salmón</div>
+                    <div class="producto-descripcion">Fresco y delicado, con ingredientes premium.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$8.000</div>
+                    <div class="categoria-tag">PREMIUM</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Camarón o Salmón</div>
+                    <div class="producto-descripcion">Fresco y delicado, con ingredientes premium.</div>
+                    <div class="producto-cantidad">20 bocados</div>
+                    <div class="producto-precio">$13.000</div>
+                    <div class="categoria-tag">PREMIUM</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Camarón o Salmón</div>
+                    <div class="producto-descripcion">Fresco y delicado, con ingredientes premium.</div>
+                    <div class="producto-cantidad">30 bocados</div>
+                    <div class="producto-precio">$18.000</div>
+                    <div class="categoria-tag">PREMIUM</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Camarón o Salmón</div>
+                    <div class="producto-descripcion">Fresco y delicado, con ingredientes premium.</div>
+                    <div class="producto-cantidad">50 bocados</div>
+                    <div class="producto-precio">$28.000</div>
+                    <div class="categoria-tag">PREMIUM</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Camarón o Salmón</div>
+                    <div class="producto-descripcion">Fresco y delicado, con ingredientes premium.</div>
+                    <div class="producto-cantidad">100 bocados</div>
+                    <div class="producto-precio">$34.000</div>
+                    <div class="categoria-tag">PREMIUM</div>
+                </div>
+            </div>
+
+            <!-- Sushi Apanado -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Sushi Apanado</h3>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Camarón/Salmón Apanado</div>
+                    <div class="producto-descripcion">Crujiente y sabroso, recubierto con panko.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$8.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Camarón/Salmón Apanado</div>
+                    <div class="producto-descripcion">Crujiente y sabroso, recubierto con panko.</div>
+                    <div class="producto-cantidad">20 bocados</div>
+                    <div class="producto-precio">$13.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Pollo Crispy o Kanikama Apanado</div>
+                    <div class="producto-descripcion">Pollo tierno y crujiente, irresistible.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$7.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Pollo Crispy o Kanikama Apanado</div>
+                    <div class="producto-descripcion">Pollo tierno y crujiente, irresistible.</div>
+                    <div class="producto-cantidad">20 bocados</div>
+                    <div class="producto-precio">$12.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Pollo Crispy o Kanikama Apanado</div>
+                    <div class="producto-descripcion">Pollo tierno y crujiente, irresistible.</div>
+                    <div class="producto-cantidad">30 bocados</div>
+                    <div class="producto-precio">$17.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Pollo Crispy o Kanikama Apanado</div>
+                    <div class="producto-descripcion">Pollo tierno y crujiente, irresistible.</div>
+                    <div class="producto-cantidad">50 bocados</div>
+                    <div class="producto-precio">$27.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+            </div>
+
+            <!-- Sushi Especiales -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Opciones Especiales</h3>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi de Carne</div>
+                    <div class="producto-descripcion">Carne mechada tierna y sabrosa.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$7.000</div>
+                    <div class="categoria-tag">ESPECIAL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi de Carne</div>
+                    <div class="producto-descripcion">Carne mechada tierna y sabrosa.</div>
+                    <div class="producto-cantidad">20 bocados</div>
+                    <div class="producto-precio">$11.000</div>
+                    <div class="categoria-tag">ESPECIAL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pulpo</div>
+                    <div class="producto-descripcion">Único y exquisito, para paladares aventureros.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$7.500</div>
+                    <div class="categoria-tag">ESPECIAL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Pulpo</div>
+                    <div class="producto-descripcion">Único y exquisito, para paladares aventureros.</div>
+                    <div class="producto-cantidad">20 bocados</div>
+                    <div class="producto-precio">$13.000</div>
+                    <div class="categoria-tag">ESPECIAL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Vegetariano</div>
+                    <div class="producto-descripcion">Fresco y saludable, con verduras premium.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$6.000</div>
+                    <div class="categoria-tag">VEGGIE</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Vegano</div>
+                    <div class="producto-descripcion">100% vegano, delicioso y ético.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$7.000</div>
+                    <div class="categoria-tag">VEGANO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Sin Arroz (Pollo/Kanikama)</div>
+                    <div class="producto-descripcion">Para los que prefieren menos carbohidratos.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$7.000</div>
+                    <div class="categoria-tag">SIN ARROZ</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Sin Arroz Especial (Camarón/Salmón)</div>
+                    <div class="producto-descripcion">Premium sin arroz, extra proteína.</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$9.000</div>
+                    <div class="categoria-tag">SIN ARROZ</div>
+                </div>
+            </div>
+
+            <!-- Piezas Individuales -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem; text-transform: uppercase;">Piezas Individuales</h3>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Hosomaki</div>
+                    <div class="producto-descripcion">Pollo</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">HOSOMAKI</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Hosomaki</div>
+                    <div class="producto-descripcion">Camarón</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$5.000</div>
+                    <div class="categoria-tag">HOSOMAKI</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Hosomaki</div>
+                    <div class="producto-descripcion">Salmón</div>
+                    <div class="producto-cantidad">10 bocados</div>
+                    <div class="producto-precio">$6.000</div>
+                    <div class="categoria-tag">HOSOMAKI</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Nigiri</div>
+                    <div class="producto-descripcion">Camarón y Salmón</div>
+                    <div class="producto-cantidad">8 bocados</div>
+                    <div class="producto-precio">$6.000</div>
+                    <div class="categoria-tag">NIGIRI</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Gohan - Pollo Crispy</div>
+                    <div class="producto-descripcion">Arroz con pollo crujiente.</div>
+                    <div class="producto-cantidad">1 unidad</div>
+                    <div class="producto-precio">$7.000</div>
+                    <div class="categoria-tag">GOHAN</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Gohan - Camarón</div>
+                    <div class="producto-descripcion">Arroz con camarón fresco.</div>
+                    <div class="producto-cantidad">1 unidad</div>
+                    <div class="producto-precio">$8.000</div>
+                    <div class="categoria-tag">GOHAN</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Gohan - Salmón</div>
+                    <div class="producto-descripcion">Arroz con salmón premium.</div>
+                    <div class="producto-cantidad">1 unidad</div>
+                    <div class="producto-precio">$8.000</div>
+                    <div class="categoria-tag">GOHAN</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Gohan - Vegetariano</div>
+                    <div class="producto-descripcion">Arroz con verduras frescas.</div>
+                    <div class="producto-cantidad">1 unidad</div>
+                    <div class="producto-precio">$7.000</div>
+                    <div class="categoria-tag">GOHAN</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Hand Rolls</div>
+                    <div class="producto-descripcion">Sushi envuelto a mano, sabor garantizado.</div>
+                    <div class="producto-cantidad">1 unidad</div>
+                    <div class="producto-precio">$4.500</div>
+                    <div class="categoria-tag">HAND ROLL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Hand Rolls</div>
+                    <div class="producto-descripcion">Sushi envuelto a mano, sabor garantizado.</div>
+                    <div class="producto-cantidad">2 unidades</div>
+                    <div class="producto-precio">$8.000</div>
+                    <div class="categoria-tag">HAND ROLL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Hand Rolls</div>
+                    <div class="producto-descripcion">Sushi envuelto a mano, sabor garantizado.</div>
+                    <div class="producto-cantidad">3 unidades</div>
+                    <div class="producto-precio">$11.000</div>
+                    <div class="categoria-tag">HAND ROLL</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Burger</div>
+                    <div class="producto-descripcion">Innovación japonesa, único e irresistible.</div>
+                    <div class="producto-cantidad">1 unidad</div>
+                    <div class="producto-precio">$6.000</div>
+                    <div class="categoria-tag">BURGER</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Sushi Burger</div>
+                    <div class="producto-descripcion">Innovación japonesa, único e irresistible.</div>
+                    <div class="producto-cantidad">2 unidades</div>
+                    <div class="producto-precio">$11.000</div>
+                    <div class="categoria-tag">BURGER</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Promociones -->
+        <section id="promociones">
+            <h2>🔥 Promociones Especiales</h2>
+            <p class="seccion-subtitulo">Ofertas diarias y combos que no te puedes perder</p>
+
+            <!-- Promos por Día -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.6rem; text-transform: uppercase;">Promociones por Día</h3>
+            <div class="promos-grid">
+                <div class="promo-card">
+                    <div class="promo-dia">🌙 LUNES</div>
+                    <div class="promo-nombre">Promo Lunes</div>
+                    <div class="promo-descripcion">Comienza tu semana con esta oferta especial</div>
+                    <div class="promo-detalles">
+                        <li>20 bocados sushi</li>
+                        <li>2 papas fritas</li>
+                        <li>5 empanadas queso</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-dia">🌴 MARTES</div>
+                    <div class="promo-nombre">Promo Martes</div>
+                    <div class="promo-descripcion">Disfruta esta combinación deliciosa</div>
+                    <div class="promo-detalles">
+                        <li>30 bocados sushi</li>
+                        <li>2 papas fritas</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                    <div class="promo-personas">Ideal 2 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-dia">⚡ JUEVES</div>
+                    <div class="promo-nombre">Promo Jueves</div>
+                    <div class="promo-descripcion">Variedad y calidad garantizadas</div>
+                    <div class="promo-detalles">
+                        <li>20 bocados sushi</li>
+                        <li>1 hand roll</li>
+                        <li>1 papas fritas</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-dia">✨ VIERNES</div>
+                    <div class="promo-nombre">Promo Viernes</div>
+                    <div class="promo-descripcion">Comenzando el fin de semana con sabor</div>
+                    <div class="promo-detalles">
+                        <li>10 bocados sushi</li>
+                        <li>1 hand roll</li>
+                        <li>3 pz sushi frito</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-dia">🎉 SÁBADO</div>
+                    <div class="promo-nombre">Promo Sábado</div>
+                    <div class="promo-descripcion">Fin de semana con crujiente y sabor</div>
+                    <div class="promo-detalles">
+                        <li>6 hot rolls</li>
+                        <li>6 pollo crispy</li>
+                        <li>Pollo a la pimienta</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                    <div class="promo-personas">Ideal familia</div>
+                </div>
+            </div>
+
+            <!-- Promos Especiales -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.6rem; text-transform: uppercase;">Combos y Bandejas Premium</h3>
+            <div class="promos-grid">
+                <div class="promo-card">
+                    <div class="badge">⭐ POPULAR</div>
+                    <div class="promo-nombre">Impacto</div>
+                    <div class="promo-descripcion">Perfect starter para conocer nuestro sushi</div>
+                    <div class="promo-detalles">
+                        <li>20 bocados sushi pollo o kanikama</li>
+                    </div>
+                    <div class="promo-precio">$7.000</div>
+                </div>
+                <div class="promo-card">
+                    <div class="badge">⭐ FAVORITO</div>
+                    <div class="promo-nombre">Combo S</div>
+                    <div class="promo-descripcion">Degustación de nuestras especialidades</div>
+                    <div class="promo-detalles">
+                        <li>10 bocados sushi salmón</li>
+                        <li>10 bocados sushi pulpo</li>
+                        <li>5 camarones apanado</li>
+                        <li>5 calamar apanado</li>
+                    </div>
+                    <div class="promo-precio">$20.000</div>
+                    <div class="promo-personas">Ideal 1-2 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Combo M</div>
+                    <div class="promo-descripcion">Balance perfecto de sabores premium</div>
+                    <div class="promo-detalles">
+                        <li>10 bocados sushi camarón</li>
+                        <li>10 bocados sushi salmón</li>
+                        <li>1 hand roll</li>
+                        <li>1 papas fritas</li>
+                    </div>
+                    <div class="promo-precio">$23.000</div>
+                    <div class="promo-personas">Ideal 2 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Combo L</div>
+                    <div class="promo-descripcion">Abundancia con lo mejor de nuestro menú</div>
+                    <div class="promo-detalles">
+                        <li>40 bocados sushi pollo/kanikama</li>
+                        <li>5 arrollados primavera</li>
+                        <li>2 papas fritas</li>
+                    </div>
+                    <div class="promo-precio">$22.000</div>
+                    <div class="promo-personas">Ideal familia (3-4 pers)</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Combo XL</div>
+                    <div class="promo-descripcion">Para los que buscan cantidad y calidad</div>
+                    <div class="promo-detalles">
+                        <li>50 bocados sushi</li>
+                        <li>2 papas fritas</li>
+                    </div>
+                    <div class="promo-precio">$25.000</div>
+                    <div class="promo-personas">Ideal familia (4-5 pers)</div>
+                </div>
+                <div class="promo-card">
+                    <div class="badge">👑 PREMIUM</div>
+                    <div class="promo-nombre">Combo XXL</div>
+                    <div class="promo-descripcion">Lo máximo en variedad y cantidad</div>
+                    <div class="promo-detalles">
+                        <li>40 bocados sushi pollo/kanikama</li>
+                        <li>8 aros cebolla</li>
+                        <li>5 arrollados primavera</li>
+                        <li>4 cheese balls</li>
+                        <li>1 papas fritas</li>
+                    </div>
+                    <div class="promo-precio">$27.000</div>
+                    <div class="promo-personas">Ideal familia grande (5-6 pers)</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Mar y Tierra</div>
+                    <div class="promo-descripcion">Lo mejor del mar y la tierra combinados</div>
+                    <div class="promo-detalles">
+                        <li>30 bocados variados (camarón, pollo, carne)</li>
+                        <li>Envolturas a elección</li>
+                    </div>
+                    <div class="promo-precio">$13.000</div>
+                    <div class="promo-personas">Ideal 2 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="badge">⭐ BEST SELLER</div>
+                    <div class="promo-nombre">Premium</div>
+                    <div class="promo-descripcion">Experiencia de lujo en cada bocado</div>
+                    <div class="promo-detalles">
+                        <li>60 bocados sushi (salmón, camarón, pollo, kanikama)</li>
+                        <li>Envolturas mixtas</li>
+                    </div>
+                    <div class="promo-precio">$23.000</div>
+                    <div class="promo-personas">Ideal familia (4-5 pers)</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Summer</div>
+                    <div class="promo-descripcion">Refrescante y sabroso para cualquier momento</div>
+                    <div class="promo-detalles">
+                        <li>40 bocados pollo-kanikama</li>
+                        <li>Envolturas mixtas</li>
+                        <li>4 salsas</li>
+                    </div>
+                    <div class="promo-precio">$13.000</div>
+                    <div class="promo-personas">Ideal 2-3 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Para la Familia</div>
+                    <div class="promo-descripcion">Perfecto para compartir en familia</div>
+                    <div class="promo-detalles">
+                        <li>50 bocados pollo-kanikama</li>
+                        <li>Envoltura mixta o a elección</li>
+                    </div>
+                    <div class="promo-precio">$16.000</div>
+                    <div class="promo-personas">Ideal familia (4-5 pers)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Acompañamientos -->
+        <section id="acompañamientos">
+            <h2>Acompañamientos & Canastos</h2>
+            <p class="seccion-subtitulo">Complementa tu pedido con nuestras delicias crujientes</p>
+
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Camarones Apanados</div>
+                    <div class="producto-cantidad">3 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">APANADO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Camarones Apanados</div>
+                    <div class="producto-cantidad">5 unidades</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">APANADO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Aros de Calamar</div>
+                    <div class="producto-cantidad">3 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Aros de Calamar</div>
+                    <div class="producto-cantidad">5 unidades</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Arrollados de Primavera</div>
+                    <div class="producto-cantidad">3 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">FRITO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Arrollados de Primavera</div>
+                    <div class="producto-cantidad">5 unidades</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">FRITO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Papas Fritas</div>
+                    <div class="producto-cantidad">Porción Grande</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Papas Fritas</div>
+                    <div class="producto-cantidad">Porción Chica</div>
+                    <div class="producto-precio">$2.000</div>
+                    <div class="categoria-tag">CLÁSICO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Nuggets</div>
+                    <div class="producto-cantidad">5 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">POLLO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Gyozas Japonesas</div>
+                    <div class="producto-cantidad">8 unidades</div>
+                    <div class="producto-precio">$5.000</div>
+                    <div class="categoria-tag">JAPONÉS</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Empanadas Queso</div>
+                    <div class="producto-cantidad">6 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">QUESO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Empanadas Queso</div>
+                    <div class="producto-cantidad">10 unidades</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">QUESO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Bastones Apanados</div>
+                    <div class="producto-cantidad">4 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Bastones Apanados</div>
+                    <div class="producto-cantidad">6 unidades</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Cebollas Fritas</div>
+                    <div class="producto-cantidad">6 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Cebollas Fritas</div>
+                    <div class="producto-cantidad">10 unidades</div>
+                    <div class="producto-precio">$4.000</div>
+                    <div class="categoria-tag">CRISPY</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Bolitas de Queso</div>
+                    <div class="producto-cantidad">4 unidades</div>
+                    <div class="producto-precio">$3.000</div>
+                    <div class="categoria-tag">QUESO</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Empanaditas Chinas</div>
+                    <div class="producto-descripcion">De Verduras</div>
+                    <div class="producto-cantidad">4 unidades</div>
+                    <div class="producto-precio">$2.000</div>
+                    <div class="categoria-tag">VEGGIE</div>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Vegetales Adicionales</div>
+                    <div class="producto-descripcion">Palta, tomate cherry, pepino</div>
+                    <div class="producto-cantidad">Porción</div>
+                    <div class="producto-precio">$1.000</div>
+                    <div class="categoria-tag">VEGGIE</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Canasto Mix</div>
+                    <div class="promo-descripcion">Variedad completa de acompañamientos fritos</div>
+                    <div class="promo-detalles">
+                        <li>Surtido variado de frituras</li>
+                        <li>Para compartir</li>
+                    </div>
+                    <div class="promo-precio">$6.500</div>
+                    <div class="promo-personas">Para 2 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Canasto Mix</div>
+                    <div class="promo-descripcion">Variedad completa de acompañamientos fritos</div>
+                    <div class="promo-detalles">
+                        <li>Surtido variado de frituras</li>
+                        <li>Abundante</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                    <div class="promo-personas">Para 4 personas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="badge">👑 TREMENDA</div>
+                    <div class="promo-nombre">Canasto Mix Tremenda</div>
+                    <div class="promo-descripcion">Lo máximo en frituras variadas</div>
+                    <div class="promo-detalles">
+                        <li>Surtido premium de frituras</li>
+                        <li>Cantidad tremenda</li>
+                    </div>
+                    <div class="promo-precio">$15.000</div>
+                    <div class="promo-personas">Para 2 personas abundante</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-nombre">Canasto Premium</div>
+                    <div class="promo-descripcion">Selección gourmet de acompañamientos</div>
+                    <div class="promo-detalles">
+                        <li>Fritos premium seleccionados</li>
+                        <li>Calidad superior</li>
+                    </div>
+                    <div class="promo-precio">$11.000</div>
+                </div>
+            </div>
+
+            <!-- Bebidas -->
+            <h3 style="color: var(--dorado); text-align: center; margin-top: 3rem; margin-bottom: 2rem; font-size: 1.6rem; text-transform: uppercase;">Bebidas</h3>
+            <div class="productos-grid">
+                <div class="producto-card">
+                    <div class="producto-nombre">Bilz</div>
+                    <div class="producto-cantidad">2 lts / 2.5 lts</div>
+                    <div class="producto-descripcion">Refrescante y delicioso</div>
+                    <div class="categoria-tag">BEBIDA</div>
+                    <p style="margin-top: 1rem; color: var(--dorado); font-size: 0.85rem;">📞 Consultar disponibilidad</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Kem</div>
+                    <div class="producto-cantidad">2 lts / 2.5 lts</div>
+                    <div class="producto-descripcion">Fresco y natural</div>
+                    <div class="categoria-tag">BEBIDA</div>
+                    <p style="margin-top: 1rem; color: var(--dorado); font-size: 0.85rem;">📞 Consultar disponibilidad</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Pepsi</div>
+                    <div class="producto-cantidad">2 lts / 2.5 lts</div>
+                    <div class="producto-descripcion">Clásica y refrescante</div>
+                    <div class="categoria-tag">BEBIDA</div>
+                    <p style="margin-top: 1rem; color: var(--dorado); font-size: 0.85rem;">📞 Consultar disponibilidad</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Pap</div>
+                    <div class="producto-cantidad">2 lts / 2.5 lts</div>
+                    <div class="producto-descripcion">Sabor único y refrescante</div>
+                    <div class="categoria-tag">BEBIDA</div>
+                    <p style="margin-top: 1rem; color: var(--dorado); font-size: 0.85rem;">📞 Consultar disponibilidad</p>
+                </div>
+                <div class="producto-card">
+                    <div class="producto-nombre">Crush</div>
+                    <div class="producto-cantidad">2 lts / 2.5 lts</div>
+                    <div class="producto-descripcion">Frutal y sabroso</div>
+                    <div class="categoria-tag">BEBIDA</div>
+                    <p style="margin-top: 1rem; color: var(--dorado); font-size: 0.85rem;">📞 Consultar disponibilidad</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Info & Delivery -->
+        <section id="info">
+            <h2>Información & Delivery</h2>
+            <p class="seccion-subtitulo">Todo lo que necesitas saber para hacer tu pedido</p>
+
+            <div class="info-boxes">
+                <div class="info-box">
+                    <div class="info-box-icon">🕐</div>
+                    <h3>Horario de Atención</h3>
+                    <p><strong>Martes a Sábado</strong><br>17:00 a 22:00 hrs</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--dorado);">Cerrado domingos y lunes</p>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-icon">🚚</div>
+                    <h3>Delivery</h3>
+                    <p><strong>Dentro de Río Bueno:</strong><br>$1.500</p>
+                    <p style="margin-top: 1rem;"><strong>Retiro en Local:</strong><br>Sin costo adicional</p>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-icon">📅</div>
+                    <h3>Encargos Anticipados</h3>
+                    <p>Te recomendamos encargar tu pedido con anticipación para tu mayor comodidad y para asegurar disponibilidad en el horario que prefieras.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p class="seccion-subtitulo">Conecta con nosotros y realiza tu pedido</p>
+
+            <div class="contacto-section">
+                <div class="contacto-items">
+                    <div class="contacto-item">
+                        <div class="contacto-label">📱 WhatsApp / Teléfono</div>
+                        <div class="contacto-valor">
+                            <a href="tel:+56972244005" target="_blank">+56 9 7224 4005</a>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <div class="contacto-label">📷 Instagram</div>
+                        <div class="contacto-valor">
+                            <a href="https://instagram.com/yulingfood" target="_blank">@yulingfood</a>
+                        </div>
+                    </div>
+                    <div class="contacto-item">
+                        <div class="contacto-label">📍 Ubicación</div>
+                        <div class="contacto-valor">Río Bueno, Los Ríos</div>
+                    </div>
+                </div>
+
+                <div class="social-buttons">
+                    <a href="https://wa.me/56972244005?text=¡Hola%20Yu%20Ling%20Food!%20Me%20gustaría%20realizar%20un%20pedido" class="social-btn" target="_blank">
+                        💬 Pedir por WhatsApp
+                    </a>
+                    <a href="https://instagram.com/yulingfood" class="social-btn" target="_blank">
+                        📷 Ver en Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 <span class="footer-highlight">Yu Ling Food</span> - Sushi para llevar en Río Bueno</p>
+        <p>Horario: Martes a Sábado · 17:00 a 22:00 hrs | Teléfono: <span class="footer-highlight">+56 9 7224 4005</span></p>
+        <p style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--gris-medio);">Gracias por tu preferencia. ¡Esperamos tu pedido pronto!</p>
+    </footer>
+
+    <script>
+        // Scroll suave activado con CSS
+        // Links de navegación ya funcionan con # automáticamente
+        
+        // Mejora opcional: Cerrar menú en mobile después de hacer clic
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                // Aquí puedes agregar lógica adicional si es necesario
+            });
+        });
+
+        // Animación suave al cargar
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
